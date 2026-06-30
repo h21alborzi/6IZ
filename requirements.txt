@@ -1,0 +1,4 @@
+pillow
+sentence-transformers
+torch
+numpy
