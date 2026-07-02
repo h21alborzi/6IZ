@@ -9,26 +9,16 @@ METADATA_FILE = DATA_DIR / "image_metadata.json"
 
 
 def normalize_path(path: str | Path) -> str:
-    """
-    Convert a path into a consistent absolute path string.
-    This helps us compare paths correctly.
-    """
 
     return str(Path(path).expanduser().resolve())
 
 
 def index_exists() -> bool:
-    """
-    Check if saved index files already exist.
-    """
 
     return EMBEDDINGS_FILE.exists() and METADATA_FILE.exists()
 
 
 def save_index(metadata: list[dict], embeddings: np.ndarray) -> None:
-    """
-    Save metadata and embeddings to disk.
-    """
 
     DATA_DIR.mkdir(exist_ok=True)
 
@@ -47,10 +37,6 @@ def save_index(metadata: list[dict], embeddings: np.ndarray) -> None:
 
 
 def save_embeddings(image_paths: list[Path], embeddings: list[np.ndarray]) -> None:
-    """
-    Save image paths and their embeddings to disk.
-    This is useful when creating a new index from zero.
-    """
 
     metadata = []
 
@@ -65,9 +51,6 @@ def save_embeddings(image_paths: list[Path], embeddings: list[np.ndarray]) -> No
 
 
 def load_embeddings() -> tuple[list[dict], np.ndarray]:
-    """
-    Load saved image paths and embeddings from disk.
-    """
 
     if not EMBEDDINGS_FILE.exists():
         raise FileNotFoundError(f"Missing file: {EMBEDDINGS_FILE}. >>TRY BUILDING INDEX! (OPTION 1)<<")
@@ -84,10 +67,6 @@ def load_embeddings() -> tuple[list[dict], np.ndarray]:
 
 
 def load_index_or_empty() -> tuple[list[dict], np.ndarray | None]:
-    """
-    Load the current index if it exists.
-    If it does not exist, return an empty index.
-    """
 
     if not index_exists():
         return [], None
