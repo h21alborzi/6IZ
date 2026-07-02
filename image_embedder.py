@@ -29,3 +29,11 @@ class ImageEmbedder:
             print(f"Could not embed image: {image_path}")
             print(f"Reason: {error}")
             return Non
+
+    def embed_text(self, text:str) -> np.ndarray:
+        embedding = self.model.encode(
+            text,
+            convert_to_numpy=True,
+            normalize_embeddings=True,
+            )
+        return embedding.astype("float32")
